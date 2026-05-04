@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity 10 - Arithmetic Operators</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="video-con">
+        <video autoplay muted loop playsinline id="bgVideo">
+            <source src="images/cover.mp4" type="video/mp4">
+        </video>
+
+        <div class="java">
+            <h2>Arithmetic Operators</h2>
+            <form id="sumForm">
+                <label for="num1">Number 1:</label>
+                <input type="number" id="num1" name="num1"><br><br>
+                
+                <label for="num2">Number 2:</label>
+                <input type="number" id="num2" name="num2"><br><br>
+                
+                <button type="button" class="calc-btn" onclick="calculate()">Calculate</button>
+                <button type="button" class="calc-btn" onclick="clearFields()">Clear</button>
+            </form>
+            
+            <h3 id="sum"></h3>
+        </div>
+    </div>
+
+    <script>
+        function calculate() {
+            var n1 = document.getElementById("num1").value;
+            var n2 = document.getElementById("num2").value;
+            
+            if (n1 === "" || n2 === "") {
+                document.getElementById("sum").innerHTML = "Enter numbers first!";
+                return;
+            }
+
+            var result = Number(n1) + Number(n2);
+            document.getElementById("sum").innerHTML = "Result: " + result;
+        }
+
+        function clearFields() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("sum").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
